@@ -1453,7 +1453,11 @@ std::string Gui::comboBox (
   mCounters.comboBox++;
   const auto name = initializeActivable ("ComboBox");
   const auto mainBoxPosition = computeRelativePosition (options.displacement);
-  mComboBoxActiveItem.emplace (comboBoxId, list.front ());
+  if (options.defaultItem != "") {
+    mComboBoxActiveItem.emplace (comboBoxId, options.defaultItem);
+  } else {
+    mComboBoxActiveItem.emplace (comboBoxId, list.front ());
+  }
   mComboBoxClocks.emplace (comboBoxId, 0.f);
 
   // compute combo box width to fit largest option size

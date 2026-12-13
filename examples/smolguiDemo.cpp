@@ -152,10 +152,10 @@ int main()
           gui.forcePlotUpdate ();
         }
         // change checkbox texture
-        const auto list = std::vector <std::string> {"", "title_button", "check_box", "icon_button", "slider_bar", "window", "window_with_cap"};
-        const auto checkTexture = gui.comboBox (list);
+        const auto list = std::vector <std::string> {"title_button", "check_box", "icon_button", "slider_bar", "window", "window_with_cap"};
+        const auto checkTexture = gui.comboBox (list, {.defaultItem = "check_box"});
         gui.sameLine ();
-        gui.text ("Choose checkbox texture, \"\" means default one");
+        gui.text ("Choose checkbox texture");
         const auto checkOptions = sgui::WidgetOptions {
           .description = "Display a function",
           .aspect = {.image = checkTexture, .slices = sgui::Slices::One}

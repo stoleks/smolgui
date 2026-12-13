@@ -39,6 +39,7 @@ struct WidgetOptions
   sf::Vector2f size = { 6.f, 1.f };  ///< For slider and progress bar
   sf::Vector2f displacement = {};    ///< To override automatic position
   std::string description = "";      ///< Widget description
+  std::string defaultItem = "";      ///< Default item for combo box
   Tooltip tooltip = {};              ///< Tooltip specification
   WidgetAspect aspect = {};          ///< To control widget aspect
 };
