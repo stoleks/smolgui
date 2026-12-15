@@ -73,10 +73,6 @@ public:
    * @brief set padding of widgets
    */
   void setPadding (const sf::Vector2f& padding = {0.5f, 0.125f});
-  /**
-   * @brief set scroll wheel strength (should be ~ 20.f)
-   */
-  void setPixelsPerScroll (const float amount);
 
   ///////////////////////////////////////////////
   /**
@@ -442,7 +438,8 @@ public:
    */
   void forcePlotUpdate ();
 public:
-  PrimitiveShapeRender shapeRender;
+  float pixelsPerScroll = 40.f;     ///< pixels scrolled with mouse wheel
+  PrimitiveShapeRender shapeRender; ///< to render simple shapes
 private:
   // draw gui
   void draw (sf::RenderTarget& target, sf::RenderStates states) const override;
@@ -537,8 +534,6 @@ private:
   float mTipDisappearClock = 100.f;
   float mTextCursorClock = 0.f;
   float mFileBrowserClock = 0.f;
-  // Scroll intensity
-  float mPixelsPerScroll = 40.f;
   // data to keep track of same line call
   sf::Vector2f mResetCursorPosition = {};
   std::stack <sf::Vector2f> mSameLinePosition;

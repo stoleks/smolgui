@@ -89,12 +89,6 @@ void Gui::setPadding (const sf::Vector2f& padding)
 }
 
 /////////////////////////////////////////////////
-void Gui::setPixelsPerScroll (const float amount)
-{
-  mPixelsPerScroll = amount;
-}
-
-/////////////////////////////////////////////////
 Style& Gui::style ()
 {
   return mStyle;
@@ -1671,9 +1665,9 @@ sf::Vector2f Gui::scroller (
       length = box.size.x;
     }
     if (mInputState.mouseDeltaWheel > 0.f) {
-      percent = sgui::clamp (0.f, 1.f, (percent*length - mPixelsPerScroll) / length);
+      percent = sgui::clamp (0.f, 1.f, (percent*length - pixelsPerScroll) / length);
     } else {
-      percent = sgui::clamp (0.f, 1.f, (percent*length + mPixelsPerScroll) / length);
+      percent = sgui::clamp (0.f, 1.f, (percent*length + pixelsPerScroll) / length);
     }
   }
 
