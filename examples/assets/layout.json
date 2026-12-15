@@ -17,10 +17,9 @@
     },
     "size": {
       "x": 0.5,
-      "y": 0.5
+      "y": 0.85
     },
-    "title": "Closable panel",
-    "isVisible": true
+    "title": "Closable panel"
   },
   "Panel::constrainedPanels": {
     "hasHeader": true,
@@ -31,11 +30,10 @@
       "y": 850.0
     },
     "size": {
-      "x": 0.1,
-      "y": 0.04
+      "x": 0.10000000149011612,
+      "y": 0.03999999910593033
     },
-    "title": "",
-    "isVisible": true
+    "title": ""
   },
   "Panel::mainPanel": {
     "hasHeader": true,
@@ -46,10 +44,9 @@
       "y": 50.0
     },
     "size": {
-      "x": 0.45,
-      "y": 0.64
+      "x": 0.44999998807907104,
+      "y": 0.6399999856948853
     },
-    "title": "mainWindow",
-    "isVisible": true
+    "title": "mainWindow"
   }
 }

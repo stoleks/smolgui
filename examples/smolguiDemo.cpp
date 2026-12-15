@@ -119,7 +119,7 @@ int main()
         if (gui.button ("Add/remove header")) {
           mainPanel.hasHeader = !mainPanel.hasHeader;
         }
-        auto buttonTooltip = sgui::Tooltip {.display = [&gui] () {
+        auto buttonTooltip = sgui::Tooltip { .active = true, .display = [&gui] () {
           auto tooltipPanel = sgui::Panel { .size = { 0.3f, 0.05f }, .hasHeader = false };
           if (gui.beginWindow (tooltipPanel)) {
             gui.text ("Add or remove title button of this window.");
@@ -164,6 +164,23 @@ int main()
         // Change window size
         gui.separation ();
         gui.slider (mainPanel.size.y, 0.05f, 0.7f, {.description = fmt::format ("Slider from 0.05 to 0.7, value is :{} ", mainPanel.size.y)});
+        // change button texture
+        choosedWidget = gui.comboBox (widgetsName);
+        gui.sameLine ();
+        gui.text ("Change following button aspect");
+        gui.sameLine ();
+        gui.fontawesome (ICON_FA_ARROW_TURN_DOWN);
+        gui.sameLine ();
+        gui.text (":");
+        if (widgetsType.contains (choosedWidget)) {
+          const auto buttonAspect = sgui::WidgetAspect {
+            .widget = widgetsType.at (choosedWidget),
+            .slices = sgui::Slices::Three
+          };
+          if (gui.button ("Save layout", {.aspect = buttonAspect})) {
+            layout.saveInFile (compactLayout);
+          }
+        }
         gui.endWindow ();
       }
       // Main panel
@@ -215,22 +232,6 @@ int main()
         gui.separation ();
         // save layout
         gui.checkBox (compactLayout, {.description = "Compact layout"});
-        choosedWidget = gui.comboBox (widgetsName);
-        gui.sameLine ();
-        gui.text ("Change following button aspect");
-        gui.sameLine ();
-        gui.fontawesome (ICON_FA_ARROW_TURN_DOWN);
-        gui.sameLine ();
-        gui.text (":");
-        if (widgetsType.contains (choosedWidget)) {
-          const auto buttonAspect = sgui::WidgetAspect {
-            .widget = widgetsType.at (choosedWidget),
-            .slices = sgui::Slices::Three
-          };
-          if (gui.button ("Save layout", {.aspect = buttonAspect})) {
-            layout.saveInFile (compactLayout);
-          }
-        }
         // top panel
         constraint.vertical = sgui::VerticalAlignment::Top;
         constraint.horizontal = sgui::HorizontalAlignment::None;

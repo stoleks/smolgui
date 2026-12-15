@@ -1470,7 +1470,9 @@ std::string Gui::comboBox (
   const auto state = itemStatus (box, name, mInputState.mouseLeftDown);
   // we need this to reset combo box if no item was hovered in previous loop
   auto& clock = mComboBoxClocks.get (comboBoxId);
-  if (state == ItemState::Active || state == ItemState::Hovered) {
+  // we need to check that another comboBox is not in focus, to handle case of superposition
+  const auto isFocusFree = mGuiState.comboBoxFocus == NullID || mGuiState.comboBoxFocus == name;
+  if ((state == ItemState::Active || state == ItemState::Hovered) && isFocusFree) {
     clock = std::min (clock, 0.f); // click is stronger than hovering
     // if we click, we want that comboBox stay open "indefinitely"
     if (state == ItemState::Active) {
@@ -1480,8 +1482,8 @@ std::string Gui::comboBox (
   }
   const auto isOpen = mGuiState.comboBoxFocus == name || (mGuiState.activeItem == name);
 
-  // close combo box after 500 milliseconds if it is not hovered
-  if (clock > 0.75f && (mGuiState.comboBoxFocus == name)) {
+  // close combo box after 750 milliseconds if it is not hovered
+  if (clock > 0.5f && (mGuiState.comboBoxFocus == name)) {
     mGuiState.comboBoxFocus = NullID;
   }
 
@@ -1507,7 +1509,7 @@ std::string Gui::comboBox (
     for (const auto& itemName : list) {
       // get item status and update selected value
       if (dropListItem (clock, text, itemName, {itemSize.x - scrollerWidth, itemSize.y})) {
-        clock = 1.f;
+        clock = 0.f;
         text = itemName;
       }
     }
